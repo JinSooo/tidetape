@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   api,
   download,
+  showDialog,
   problem,
   useLabel,
   useLang,
@@ -105,9 +106,14 @@ export function Sources({
       set(false);
     }
   };
-  const confirm = (key: string, manual: boolean, name: string) => {
+  const confirm = (
+    trigger: HTMLButtonElement,
+    key: string,
+    manual: boolean,
+    name: string,
+  ) => {
     ask({ key, manual, name });
-    modal.current?.showModal();
+    showDialog(trigger, modal.current);
   };
   const watch = async () => {
     let r: Status;
@@ -386,8 +392,13 @@ export function Sources({
                   className="icon remove"
                   disabled={active}
                   aria-label={t("Remove ", "从索引移除 ") + label(item.source)}
-                  onClick={() =>
-                    confirm(item.source, false, label(item.source))
+                  onClick={(event) =>
+                    confirm(
+                      event.currentTarget,
+                      item.source,
+                      false,
+                      label(item.source),
+                    )
                   }
                 >
                   <Trash2 />
@@ -513,7 +524,9 @@ export function Sources({
                 className="icon remove"
                 aria-label={t("Remove ", "移除 ") + it.name}
                 disabled={active}
-                onClick={() => confirm(it.fid, true, it.name)}
+                onClick={(event) =>
+                  confirm(event.currentTarget, it.fid, true, it.name)
+                }
               >
                 <Trash2 />
               </button>
@@ -535,7 +548,9 @@ export function Sources({
           <button
             className="minor"
             disabled={active}
-            onClick={() => transfer.current?.showModal()}
+            onClick={(event) =>
+              showDialog(event.currentTarget, transfer.current)
+            }
           >
             <HardDriveDownload size={16} />
             {t("Export private archive", "导出私人归档")}

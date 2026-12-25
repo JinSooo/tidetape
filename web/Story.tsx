@@ -19,6 +19,7 @@ import {
 import {
   useLang,
   useLabel,
+  showDialog,
   useMotion,
   art,
   scenes,
@@ -151,10 +152,10 @@ export function Story({
       expand(true);
     }
   };
-  const openShare = () => {
+  const openShare = (event: React.MouseEvent<HTMLButtonElement>) => {
     play(false);
     setError(false);
-    dialog.current?.showModal();
+    showDialog(event.currentTarget, dialog.current);
   };
   const write = async (which: number | "all" | "album") => {
     save(1);

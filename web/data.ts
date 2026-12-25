@@ -211,6 +211,16 @@ export async function api<T>(
   return value as T;
 }
 
+export function showDialog(
+  trigger: HTMLButtonElement,
+  dialog: HTMLDialogElement | null,
+) {
+  // A pointer click in WebKit need not focus the button. Give the native
+  // dialog an explicit return target before it moves focus into the modal.
+  trigger.focus({ preventScroll: true });
+  dialog?.showModal();
+}
+
 export function problem(e: unknown, t: Translate) {
   const message = e instanceof Error ? e.message : String(e);
   return (

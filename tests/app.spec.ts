@@ -163,7 +163,11 @@ test("empty profile, preview isolation, scan, import, no external content and re
     "sea glass",
   );
   await page.getByRole("button", { name: "Sources", exact: true }).click();
-  await page.getByRole("button", { name: "Remove test.json" }).click();
+  const remove = page.getByRole("button", { name: "Remove test.json" });
+  await remove.click();
+  await page.keyboard.press("Escape");
+  await expect(remove).toBeFocused();
+  await remove.click();
   await page
     .getByRole("button", { name: "Remove from index", exact: true })
     .click();

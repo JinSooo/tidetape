@@ -22,7 +22,7 @@ jobs:
           - { os: ubuntu-24.04, python: "3.10" }
           - { os: ubuntu-24.04, python: "3.14" }
           - { os: windows-2025, python: "3.14" }
-          - { os: macos-15, python: "3.14" }
+          - { os: macos-26, python: "3.14" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -57,8 +57,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - run: npx playwright install --with-deps chromium --only-shell
-      - run: npm test
+      - run: npx playwright install --with-deps chromium webkit firefox --only-shell
+      - run: npm test -- --browser=chromium --browser=webkit --browser=firefox
       - run: uv build --wheel
       - run: uvx --no-cache --python 3.14 --from "$(realpath dist/*.whl)" tidetape --demo stats
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15, macos-15-intel, windows-2025, windows-11-arm]
+        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-26, macos-15-intel, windows-2025, windows-11-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
