@@ -1,0 +1,31 @@
+{
+  "name": "tidetape-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "playwright test",
+    "showcase": "node scripts/showcase.mjs",
+    "check": "prettier --check web scripts/*.mjs tests/*.ts *.ts",
+    "format": "prettier --write web scripts/*.mjs tests/*.ts *.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "dompurify": "^3.5.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

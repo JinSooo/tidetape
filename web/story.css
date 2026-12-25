@@ -1,0 +1,574 @@
+.story {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  --gutter: clamp(56px, 9vw, 210px);
+}
+.illustration,
+.illustration > img,
+.water,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.illustration {
+  z-index: -1;
+  background: #051322;
+  overflow: hidden;
+}
+.illustration img {
+  object-fit: cover;
+  object-position: 66% 50%;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.illustration .visible {
+  opacity: 1;
+}
+.shade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(2, 10, 21, 0.75),
+      rgba(3, 12, 24, 0.57) 32%,
+      rgba(3, 13, 22, 0.2) 53%,
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(2, 10, 20, 0.57),
+      transparent 22%,
+      transparent 68%,
+      rgba(2, 9, 19, 0.82)
+    );
+}
+.scene0 .shade {
+  background:
+    linear-gradient(
+      90deg,
+      #030d1bb0,
+      rgba(3, 13, 24, 0.41) 35%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #020b18a6,
+      transparent 22%,
+      transparent 68%,
+      #020915cf
+    );
+}
+.storyBody {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav) + 3.5vh) 0 4vh var(--gutter);
+}
+.plate {
+  width: clamp(388px, 38vw, 730px);
+  color: var(--paper);
+  text-shadow: 0 1px 12px #0002;
+  overflow-wrap: anywhere;
+}
+.plate p {
+  font-size: clamp(17px, 1.4vw, 24px);
+  line-height: 1.57;
+  color: #e2e7e9;
+  text-wrap: pretty;
+  max-width: 34em;
+}
+.plate .eyebrow {
+  margin-bottom: clamp(20px, 3.4vh, 42px);
+}
+.story .cover {
+  width: min(50vw, 900px);
+}
+.cover h1 {
+  font-size: clamp(84px, min(9vw, 14.5vh), 190px);
+  font-weight: 400;
+  letter-spacing: -0.052em;
+  line-height: 0.94;
+}
+:lang(en) .cover h1 {
+  letter-spacing: -0.052em;
+}
+.cover h1 em {
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: -0.045em;
+}
+:lang(zh) .cover h1 {
+  font-weight: 520;
+  font-size: clamp(66px, min(7.18vw, 12vh), 148px);
+  line-height: 1.21;
+}
+:lang(zh) .cover h1 em {
+  font-style: normal;
+  letter-spacing: 0;
+  font-weight: inherit;
+}
+.cover p {
+  margin: clamp(19px, 3vh, 34px) 0 clamp(26px, 4.6vh, 56px);
+  max-width: 31em;
+}
+.story .heroButton {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 16px;
+  gap: 12px;
+}
+.story .heroButton svg {
+  width: 16px;
+  height: 16px;
+}
+.plate .metricTitle {
+  font-family: var(--sans);
+  color: #e9eff4;
+  font-size: clamp(20px, 1.85vw, 34px);
+  font-weight: 470;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.plate .metricValue {
+  font-size: clamp(64px, 6.5vw, 138px);
+  line-height: 1.06;
+  font-family: var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--gold);
+  margin: 20px 0 6px;
+}
+.plate .metricValue.long {
+  font-size: clamp(48px, 4.4vw, 90px);
+  line-height: 1.13;
+}
+:lang(zh) .metricValue {
+  letter-spacing: 0;
+}
+:lang(zh) .plate .metricTitle {
+  font-weight: 480;
+  line-height: 1.5;
+}
+.plateStats {
+  display: flex;
+  flex-direction: column;
+  max-width: 475px;
+  margin-top: 24px;
+}
+.plateStats > div,
+.plateStats > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 46px;
+  font-size: 17px;
+  color: #f7f4ed;
+  border-bottom: 1px solid #c2d6e334;
+}
+.plateStats > button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.plateStats > button:hover {
+  color: var(--gold);
+}
+.plateStats b {
+  font-weight: 600;
+}
+.plate .inlineAction,
+.plate .actions {
+  margin-top: 24px;
+}
+.plate .actions .inlineAction {
+  margin-top: 0;
+}
+.plate .actions {
+  gap: 23px;
+}
+.plateStats.ending {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+}
+.plateStats.ending > div {
+  border: none;
+  flex-direction: column-reverse;
+  align-items: start;
+  gap: 0;
+  color: #c3d3df;
+  font-size: 14px;
+}
+.plateStats.ending b {
+  font-family: var(--serif);
+  font-size: clamp(30px, 2.8vw, 55px);
+  font-weight: 480;
+  color: var(--paper);
+  line-height: 1.2;
+}
+.scene7 .tide {
+  width: 100%;
+  max-height: 19vh;
+  display: block;
+  margin: 0 0 10px;
+}
+.scene7 .metricValue {
+  font-size: clamp(49px, 5.7vw, 110px);
+  margin-bottom: 0;
+  line-height: 1;
+}
+.scene7 .plate p {
+  font-size: 15px;
+}
+.scene7 .metricTitle {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.9vw, 60px);
+  line-height: 1.15;
+}
+.bands {
+  max-width: 490px;
+  margin-top: 28px;
+}
+.bars {
+  height: 92px;
+  display: flex;
+  align-items: end;
+}
+.barSpace {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  position: relative;
+}
+.barSpace i {
+  width: 65%;
+  background: #84bbb9;
+  border-radius: 2px 2px 1px 1px;
+}
+.barSpace:first-child i {
+  margin-right: auto;
+}
+.barSpace:last-child i {
+  margin-left: auto;
+}
+.barSpace .high,
+.barSpace:hover i {
+  background: var(--gold);
+}
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  z-index: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--bg);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #c4d2e0;
+  margin-top: 9px;
+}
+.deckControls {
+  padding: 0 var(--outer) clamp(14px, 3.4vh, 56px);
+  position: relative;
+}
+.deckControls .controls,
+.scrubber {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.deckControls .buttonGroup {
+  gap: 9px;
+}
+.deckControls .icon {
+  color: #fff8ec;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+.deckControls .icon.dim {
+  opacity: 0.6;
+}
+.deckControls .icon.circle {
+  border: 1px solid #fff7ea60;
+  width: 46px;
+  height: 46px;
+  background: #09121e44;
+}
+.deckControls .icon svg {
+  width: 19px;
+  height: 19px;
+}
+.deckControls .circle svg {
+  width: 22px;
+  height: 22px;
+}
+.deckControls .chapterName {
+  font-size: 16px;
+  color: var(--paper);
+  margin-left: 12px;
+  font-weight: 520;
+}
+.deckControls .scrubber {
+  gap: 6px;
+  margin-top: 9px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.scrubber > span {
+  padding-right: 12px;
+}
+.scrubber > span:last-child {
+  color: #c1cfdf;
+  padding-right: 0;
+  padding-left: 12px;
+}
+.scrubber > button {
+  flex: 1;
+}
+.scrubber i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #ebf1f75c;
+  overflow: hidden;
+}
+.scrubber i b {
+  display: block;
+  background: var(--gold);
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+}
+.scrubber button:hover i {
+  background: #ebf1f7ae;
+}
+.storyApp:has(.wide) .topbar {
+  display: none;
+}
+@media (min-aspect-ratio: 2/1) {
+  .illustration img {
+    object-position: 50% 48%;
+  }
+  .plate .metricValue {
+    font-size: min(6vw, 12vh);
+  }
+  .plate p {
+    font-size: 18px;
+  }
+  .storyBody {
+    padding-top: calc(var(--nav) + 14px);
+  }
+}
+@media (max-height: 725px) and (min-width: 721px) {
+  .storyBody {
+    padding-top: calc(var(--nav) + 14px);
+    padding-bottom: 13px;
+  }
+  .story .deckControls {
+    padding-bottom: 9px;
+  }
+  .story .plate .eyebrow {
+    margin-bottom: 14px;
+  }
+  .plate .metricValue {
+    font-size: min(7vw, 11vh);
+    margin-top: 12px;
+  }
+  .plate .metricValue.long {
+    font-size: min(5vw, 9vh);
+  }
+  .story .plate .metricTitle {
+    font-size: 22px;
+  }
+  .plate p {
+    font-size: 16px;
+  }
+  .plate .actions,
+  .plateStats,
+  .plate .inlineAction,
+  .plate .bands {
+    margin-top: 12px;
+  }
+  .plateStats > div,
+  .plateStats > button {
+    min-height: 40px;
+  }
+  .scene7 .tide {
+    max-height: 15vh;
+  }
+  .story .heroButton {
+    min-height: 47px;
+  }
+  .deckControls .scrubber {
+    margin-top: 1px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 721px) {
+  .story {
+    --gutter: 6vw;
+  }
+  .story .plate {
+    width: 45vw;
+  }
+  .story .cover {
+    width: 51vw;
+  }
+  .story .illustration img {
+    object-position: 62% center;
+  }
+  .story .shade {
+    background:
+      linear-gradient(
+        90deg,
+        #030d1bdd,
+        rgba(3, 13, 24, 0.55) 43%,
+        transparent 82%
+      ),
+      linear-gradient(#020b1890, transparent 19%, transparent 69%, #020915d9);
+  }
+}
+@media (max-width: 720px) {
+  .story {
+    --gutter: var(--outer);
+    padding-bottom: var(--mobileNav);
+    min-height: 100svh;
+  }
+  .story.wide {
+    --mobileNav: env(safe-area-inset-bottom);
+  }
+  .story .illustration {
+    height: min(60svh, 105vw);
+    min-height: 268px;
+  }
+  .story .illustration img {
+    object-position: 84% 50%;
+  }
+  .story .illustration .shade {
+    background: linear-gradient(
+      #030c1cd9,
+      transparent 26%,
+      transparent 56%,
+      #08131f99 76%,
+      var(--bg) 100%
+    );
+  }
+  .story .storyBody {
+    padding: clamp(230px, 40svh, 82vw) var(--outer) 20px;
+    align-items: center;
+  }
+  .story .plate,
+  .story .cover {
+    width: 100%;
+    max-width: 535px;
+  }
+  .story .eyebrow {
+    margin-bottom: 14px;
+  }
+  .story .cover h1 {
+    font-size: clamp(56px, 10svh, 87px);
+  }
+  :lang(zh) .story .cover h1 {
+    font-size: clamp(45px, 7.8svh, 66px);
+    line-height: 1.16;
+  }
+  .story .plate p {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+  .story .cover p {
+    margin: 14px 0 22px;
+  }
+  .story .heroButton {
+    font-size: 15px;
+    min-height: 48px;
+    padding: 0 23px;
+  }
+  .story .metricValue {
+    font-size: clamp(54px, 13vw, 73px);
+    margin: 10px 0 6px;
+  }
+  .story .metricValue.long {
+    font-size: clamp(35px, 9.7vw, 56px);
+  }
+  .story .metricTitle {
+    font-size: 20px;
+  }
+  .story .plateStats,
+  .plate .bands,
+  .plate .actions,
+  .story .inlineAction {
+    margin-top: 14px;
+  }
+  .plateStats > div,
+  .plateStats > button {
+    min-height: 40px;
+    font-size: 16px;
+  }
+  .plate .bars {
+    height: 58px;
+  }
+  .story .deckControls {
+    padding: 0 var(--outer) 3px;
+  }
+  .deckControls .buttonGroup {
+    gap: 5px;
+  }
+  .deckControls .chapterName {
+    display: none;
+  }
+  .deckControls .icon,
+  .deckControls .icon.circle {
+    width: 40px;
+    height: 40px;
+  }
+  .deckControls .scrubber {
+    margin-top: 2px;
+    gap: 3px;
+  }
+  .scrubber > span {
+    font-size: 11px;
+    padding-right: 5px;
+  }
+  .scrubber > span:last-child {
+    padding-left: 5px;
+  }
+  .story .scene7 .plate {
+    max-width: 400px;
+  }
+  .scene7 .tide {
+    max-height: 108px;
+    margin-bottom: 6px;
+  }
+  .scene7 .plate p {
+    font-size: 13px;
+  }
+  .scene7 .plate .actions {
+    gap: 15px;
+  }
+  .scene7 .plate .primary,
+  .scene7 .inlineAction {
+    font-size: 14px;
+  }
+  .scene7 .plate .primary {
+    padding: 9px 15px;
+  }
+}

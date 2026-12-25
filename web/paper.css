@@ -1,0 +1,42 @@
+[hidden] {
+  display: none !important;
+}
+body .story {
+  --mobileNav: env(safe-area-inset-bottom);
+}
+.topbar.overArt {
+  display: flex;
+  gap: 18px;
+}
+.folio {
+  margin-left: auto;
+  color: var(--paper);
+  font-size: 16px;
+}
+.brand img {
+  vertical-align: middle;
+}
+.deckControls a {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 14px;
+}
+.deckControls a:hover {
+  color: var(--gold);
+}
+#toggle.playing svg:first-child,
+#toggle:not(.playing) svg:last-child {
+  display: none;
+}
+.story .tide {
+  object-fit: contain;
+  object-position: left;
+}
+@media (max-width: 720px) {
+  .story .deckControls {
+    padding-bottom: 14px;
+  }
+  .topbar.overArt {
+    gap: 7px;
+  }
+}
