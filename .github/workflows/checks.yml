@@ -58,7 +58,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit firefox --only-shell
-      - run: npm test -- --browser=chromium --browser=webkit --browser=firefox
+      - run: npm test -- --browser=all
       - run: uv build --wheel
       - run: uvx --no-cache --python 3.14 --from "$(realpath dist/*.whl)" tidetape --demo stats
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

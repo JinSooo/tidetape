@@ -24,7 +24,7 @@ uv run python -m pytest -q
 npm run check
 npm run build
 npx playwright install chromium webkit firefox --only-shell
-npm test -- --browser=chromium --browser=webkit --browser=firefox
+npm test -- --browser=all
 uv build --wheel
 ```
 
